@@ -9,10 +9,18 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.NavigationBar
+import androidx.compose.material3.NavigationBarItem
+import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -47,10 +55,52 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)//app start, es wird geprüft, ob etwas gespeichert wurde
         setContent {//ist dasselbe wie setContent( { TimerScreen() } ) //methode setconent in design methode materialtheme übergibt design auf die methoden in materialtheme
             MaterialTheme {//vorgefertigte methode mit design wird übergeben an timerscreen
-                Column {//ordnet alle elemente in der app von oben nach unten
-                    TimerScreen()//programm selbst
-                }
+                HauptApp()
             }
+        }
+    }
+}
+
+@Composable
+fun HauptApp() {
+    // 1. Das Gedächtnis: Welcher Tab ist gerade offen?
+    var aktuellerScreen by remember { mutableStateOf("Stoppuhr") }
+
+    // 2. Das Baugerüst
+    Scaffold(
+        bottomBar = {
+            // Die eigentliche Navigationsleiste
+            NavigationBar(containerColor = Color.DarkGray) {
+
+                // Button 1: Wecker
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.Notifications, contentDescription = "Wecker") },
+                    label = { Text("Wecker", color = Color.White) },
+                    selected = aktuellerScreen == "Wecker",
+                    onClick = { aktuellerScreen = "Wecker" }
+                )
+
+                // Button 2: Stoppuhr
+                NavigationBarItem(
+                    icon = { Icon(Icons.Default.PlayArrow, contentDescription = "Stoppuhr") },
+                    label = { Text("Stoppuhr", color = Color.White) },
+                    selected = aktuellerScreen == "Stoppuhr",
+                    onClick = { aktuellerScreen = "Stoppuhr" }
+                )
+            }
+        }
+    ) { paddingValues ->
+        // 3. Der Hauptinhalt (Das Zimmer)
+        // Das Padding verhindert, dass Ihr Text hinter der Leiste verschwindet
+        Column(modifier = Modifier.padding(paddingValues)) {
+
+            // Hier schalten wir die Bildschirme um!
+            if (aktuellerScreen == "Stoppuhr") {
+                TimerScreen() // Hier rufen wir Ihren fertigen Timer-Code von vorhin auf!
+            } else if (aktuellerScreen == "Wecker") {
+                Text("Hier kommt später der Wecker hin!", color = Color.White)
+            }
+
         }
     }
 }
