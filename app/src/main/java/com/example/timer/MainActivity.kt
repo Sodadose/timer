@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
     //nach "class" bedeutet doppelpunkt immer vererbung
     override fun onCreate(savedInstanceState: Bundle?) {//doppelpunkt bedeutet hier ist vom datentyp bundle, hier wird ein parameter "savedInstanceState" deklariert vom datentyp bundle
         super.onCreate(savedInstanceState)//app start, es wird geprüft, ob etwas gespeichert wurde
-        setContent {//ist dasselbe wie setContent( { TimerScreen() } ) //methode setconent in design methode materialtheme übergibt design auf die methoden in materialtheme
+        setContent {//ist dasselbe wie setContent( { TimerScreen() } ) //methode setcontent in design methode materialtheme übergibt design auf die methoden in materialtheme
             MaterialTheme {//vorgefertigte methode mit design wird übergeben an timerscreen
                 Column {//ordnet alle elemente in der app von oben nach unten
                     TimerScreen()//programm selbst
